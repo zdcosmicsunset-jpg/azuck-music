@@ -111,7 +111,14 @@ function playSong(index){
 
 function updatePlayUI(){
   const playing = !audio.paused;
-  playBtn.textContent = playing ? '⏸' : '▶';
+  const playIcon = document.getElementById('playIcon');
+  const pauseIcon = document.getElementById('pauseIcon');
+  if(playIcon && pauseIcon){
+    playIcon.style.display = playing ? 'none' : 'block';
+    pauseIcon.style.display = playing ? 'block' : 'none';
+  } else {
+    playBtn.textContent = playing ? '⏸' : '▶';
+  }
   playerCover.classList.toggle('spinning', playing);
   renderSongs();
 }
@@ -230,7 +237,20 @@ function drawVisualizer(){
   }
 }
 canvas.addEventListener('click', ()=>{ if(audioCtx && audioCtx.state==='suspended') audioCtx.resume(); });
-document.addEventListener('click', function once(){ initVisualizer(); drawVisualizer(); document.removeEventListener('click', once); }, {once:false});
+// Inicializa el visualizador al primer click/touch (browsers exigen interacción para AudioContext)
+let visualizerInited = false;
+function ensureVisualizer(){
+  if(visualizerInited) return;
+  visualizerInited = true;
+  try{
+    if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }catch(e){}
+}
+['pointerdown','keydown'].forEach(ev => {
+  if(visualizerInited) return;
+  const handler = ()=>{ ensureVisualizer(); };
+  document.addEventListener(ev, handler, { once:true, passive:true });
+});
 drawVisualizer();
 
 // Init
