@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZUCK — Panel Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body{padding-bottom:40px}
+  .admin-wrap{max-width:1100px;margin:0 auto;padding:120px 24px 60px}
+  .admin-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+  .admin-head h1{font-family:var(--font-display);font-size:42px;font-weight:800;letter-spacing:-.03em;margin-top:8px}
+  .admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:28px}
+  .panel h2{font-family:var(--font-display);font-size:22px;margin-bottom:18px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .field input,.field select,.field textarea{width:100%;background:#000;border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:#fff;font-size:14px;outline:none;font-family:inherit}
+  .field input:focus,.field select:focus{border-color:var(--lime)}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .btn{font-weight:800;font-size:14px;padding:14px 22px;border-radius:99px;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .btn-lime{background:var(--lime);color:#000}
+  .btn-lime:hover{transform:translateY(-1px)}
+  .btn-ghost2{border:1px solid var(--line);color:#fff}
+  .btn-ghost2:hover{border-color:#fff}
+  .btn-danger{border:1px solid rgba(255,80,80,.4);color:#ff6b6b}
+  .btn-danger:hover{background:rgba(255,80,80,.1)}
+  .btn-sm{padding:8px 14px;font-size:12px}
+  .song-row{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;background:#0d0d0d}
+  .song-row img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+  .song-row-info{flex:1;min-width:0}
+  .song-row-info strong{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .song-row-info span{font-size:12px;color:var(--muted)}
+  .song-row-actions{display:flex;gap:6px;flex-shrink:0}
+  .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+  .stat-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
+  .stat-box strong{font-family:var(--font-display);font-size:32px;display:block}
+  .stat-box span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .login-box{max-width:420px;margin:120px auto 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:40px;text-align:center}
+  .login-box h1{font-family:var(--font-display);font-size:32px;margin:12px 0 8px}
+  .login-box p{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:22px}
+  .login-box input{width:100%;background:#000;border:1px solid var(--line);border-radius:12px;padding:14px;color:#fff;margin-bottom:12px;outline:none}
+  .login-box input:focus{border-color:var(--lime)}
+  .hint{font-size:12px;color:var(--muted);margin-top:14px}
+  .hint code{background:#000;padding:3px 8px;border-radius:6px;color:var(--lime)}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .msg{font-size:13px;padding:12px 16px;border-radius:12px;margin-bottom:14px;display:none}
+  .msg.ok{display:block;background:rgba(212,255,63,.12);border:1px solid rgba(212,255,63,.4);color:var(--lime)}
+  .msg.err{display:block;background:rgba(255,80,80,.1);border:1px solid rgba(255,80,80,.4);color:#ff8a8a}
+  .preview-cover{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid var(--line);margin-top:8px;display:none}
+  @media(max-width:820px){.admin-grid{grid-template-columns:1fr}.stats-row{grid-template-columns:1fr 1fr 1fr}.field-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a href="index.html" class="logo">AZUCK<span class="logo-dot">.</span></a>
+  <div class="nav-actions">
+    <a href="index.html" class="btn-admin">← Ver sitio</a>
+    <button class="btn-admin" id="logoutBtn" hidden>Salir</button>
+  </div>
+</header>
+
+<!-- LOGIN -->
+<div class="login-box" id="loginBox">
+  <div style="font-size:44px">🔐</div>
+  <h1>Panel Admin</h1>
+  <p>Acceso restringido para Azuck y su equipo. Gestiona tus canciones, carátulas y enlaces a plataformas.</p>
+  <input type="password" id="adminPass" placeholder="Contraseña">
+  <button class="btn btn-lime" style="width:100%" onclick="login()">Entrar al panel →</button>
+  <p class="hint">Contraseña demo: <code>azuck2026</code><br>Cámbiala en el código (admin.js) antes de publicar.</p>
+  <p class="msg err" id="loginErr">Contraseña incorrecta. Inténtalo de nuevo.</p>
+</div>
+
+<!-- DASHBOARD -->
+<div class="admin-wrap" id="dashboard" hidden>
+  <div class="admin-head">
+    <div>
+      <span class="kicker">PANEL DE CONTROL</span>
+      <h1>Bienvenido, Azuck 👋</h1>
+    </div>
+    <a href="index.html" class="btn btn-ghost2">▶ Ver página pública</a>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-box"><strong id="statTotal">0</strong><span>Canciones</span></div>
+    <div class="stat-box"><strong id="statGenres">0</strong><span>Géneros</span></div>
+    <div class="stat-box"><strong id="statLinks">0</strong><span>Enlaces activos</span></div>
+  </div>
+
+  <div class="msg" id="adminMsg"></div>
+
+  <div class="admin-grid">
+    <!-- FORM -->
+    <div class="panel">
+      <h2 id="formTitle">➕ Añadir nueva canción</h2>
+      <form id="songForm">
+        <input type="hidden" id="songId">
+        <div class="field"><label>Título *</label><input id="fTitle" required placeholder="Ej: Neón Eterno"></div>
+        <div class="field-row">
+          <div class="field"><label>Artista</label><input id="fArtist" value="Azuck"></div>
+          <div class="field"><label>Género</label>
+            <select id="fGenre">
+              <option>Urbano</option><option>Trap</option><option>Latín</option><option>Afrobeat</option><option>Reggaetón</option><option>R&B</option><option>Otro</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Duración</label><input id="fDuration" placeholder="3:24"></div>
+          <div class="field"><label>URL de audio (MP3)</label><input id="fAudio" placeholder="https://.../cancion.mp3"></div>
+        </div>
+        <div class="field"><label>Carátula — URL de imagen</label><input id="fCover" placeholder="https://.../caratula.jpg" oninput="previewCover()"></div>
+        <div class="field"><label>O subir carátula (desde tu PC)</label><input type="file" id="fCoverFile" accept="image/*"></div>
+        <img class="preview-cover" id="coverPreview" alt="Vista previa">
+        <div class="field-row">
+          <div class="field"><label>Spotify</label><input id="fSpotify" placeholder="https://open.spotify.com/..."></div>
+          <div class="field"><label>Apple Music</label><input id="fApple" placeholder="https://music.apple.com/..."></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>YouTube</label><input id="fYoutube" placeholder="https://youtube.com/..."></div>
+          <div class="field"><label>SoundCloud</label><input id="fSoundcloud" placeholder="https://soundcloud.com/..."></div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
+          <button type="submit" class="btn btn-lime" id="saveBtn">💾 Guardar canción</button>
+          <button type="button" class="btn btn-ghost2" id="cancelEditBtn" hidden>Cancelar edición</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- LIST -->
+    <div class="panel">
+      <h2>🎵 Mis canciones</h2>
+      <div class="toolbar">
+        <button class="btn btn-ghost2 btn-sm" onclick="exportJSON()">⬇ Exportar JSON</button>
+        <label class="btn btn-ghost2 btn-sm" style="cursor:pointer">⬆ Importar JSON<input type="file" id="importFile" accept=".json" hidden></label>
+        <button class="btn btn-danger btn-sm" onclick="resetAll()">↺ Restaurar ejemplos</button>
+      </div>
+      <div id="adminSongList"></div>
+      <p class="hint">💡 Los cambios se guardan en este navegador (localStorage) y se reflejan al instante en la página pública. Para publicarlos para todos, sube el proyecto a GitHub Pages / Cloudflare Pages y conecta el panel a tu backend o usa el JSON exportado.</p>
+    </div>
+  </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
