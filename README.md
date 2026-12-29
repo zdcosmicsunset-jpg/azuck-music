@@ -1,6 +1,6 @@
 # AZUCK — Sitio oficial de música
 
-Sitio web de presentación para **AZUCK**, rapero y artista de trap independiente de **Maracaibo, Venezuela**. Diseño a medida, sin plantilla, con reproductor propio y administración de contenido.
+Sitio web de presentación para **AZUCK**, rapero y artista de trap independiente de **Machiques de Perijá, Zulia, Venezuela**. Diseño a medida, sin plantilla, con reproductor propio y administración de contenido.
 
 ## Páginas
 
