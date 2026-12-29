@@ -53,28 +53,30 @@ function pauseSVG(){return '<svg width="12" height="14" viewBox="0 0 14 16" fill
 
 function renderSongs(){
   const filtered = currentFilter==='all' ? songs : songs.filter(s=>s.genre===currentFilter);
-  songsGrid.innerHTML = filtered.map(s=>{
+  songsGrid.innerHTML = filtered.map((s,n)=>{
     const idx = songs.indexOf(s);
     const isPlaying = idx===currentIndex && !audio.paused;
+    const num = String(n+1).padStart(2,'0');
     return `
-    <article class="song ${idx===currentIndex?'playing':''}" data-id="${s.id}">
-      <div class="song-cover">
-        <img src="${s.cover}" alt="${s.title}" loading="lazy" onerror="this.src='assets/covers/neon-eterno.jpg'">
-        <span class="song-genre">${s.genre||'Urbano'}</span>
-        <button class="song-play" onclick="playSong(${idx})" aria-label="Reproducir ${s.title}">${isPlaying?pauseSVG():playSVG()}</button>
-      </div>
-      <div class="song-body">
-        <h3>${s.title}</h3>
-        <p class="song-artist">${s.artist||'Azuck'}</p>
-        <div class="song-meta"><span>${s.duration||'--:--'}</span><span>${s.genre||''}</span></div>
-        <div class="song-links">
-          ${s.spotify?`<a href="${s.spotify}" target="_blank" rel="noopener">Spotify</a>`:''}
-          ${s.apple?`<a href="${s.apple}" target="_blank" rel="noopener">Apple Music</a>`:''}
-          ${s.youtube?`<a href="${s.youtube}" target="_blank" rel="noopener">YouTube</a>`:''}
-          ${s.soundcloud?`<a href="${s.soundcloud}" target="_blank" rel="noopener">SoundCloud</a>`:''}
+    <div class="track ${idx===currentIndex?'playing':''}" data-id="${s.id}" onclick="playSong(${idx})">
+      <span class="track-num">${num}</span>
+      <div class="track-cover"><img src="${s.cover}" alt="${s.title}" loading="lazy" onerror="this.src='assets/covers/neon-eterno.jpg'"></div>
+      <div class="track-main">
+        <div class="track-title">
+          <strong>${s.title}</strong>
+          <span>${s.artist||'Azuck'}</span>
+        </div>
+        <div class="track-links">
+          ${s.spotify?`<a href="${s.spotify}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Spotify</a>`:''}
+          ${s.apple?`<a href="${s.apple}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Apple</a>`:''}
+          ${s.youtube?`<a href="${s.youtube}" target="_blank" rel="noopener" onclick="event.stopPropagation()">YouTube</a>`:''}
+          ${s.soundcloud?`<a href="${s.soundcloud}" target="_blank" rel="noopener" onclick="event.stopPropagation()">SoundCloud</a>`:''}
         </div>
       </div>
-    </article>`;
+      <span class="track-genre">${s.genre||'Urbano'}</span>
+      <span class="track-dur">${s.duration||'--:--'}</span>
+      <button class="track-play" aria-label="Reproducir ${s.title}">${isPlaying?pauseSVG():playSVG()}</button>
+    </div>`;
   }).join('');
   emptyMsg.hidden = filtered.length>0;
   document.getElementById('stat-songs').textContent = songs.length;
