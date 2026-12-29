@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AZUCK — Música | Neón Eterno</title>
 <meta name="description" content="AZUCK — Artista urbano desde Maracaibo para el mundo. Escucha Neón Eterno, Midnight Drive y más en Spotify, Apple Music y YouTube.">
-<meta name="theme-color" content="#0b0b0d">
+<meta name="theme-color" content="#0a0a0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23c8ff2e'/><text x='50' y='70' font-size='54' font-family='Arial Black' font-weight='900' text-anchor='middle' fill='black'>A</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23c8ff2e'/><text x='50' y='72' font-size='58' font-family='Arial Black' font-weight='900' text-anchor='middle' fill='black'>A</text></svg>">
 </head>
 <body>
 
@@ -26,7 +26,9 @@
     </nav>
     <div class="nav-actions">
       <a href="admin.html" class="link-quiet">Admin</a>
-      <button class="btn-primary btn-sm" onclick="playSong(0)">Escuchar</button>
+      <button class="btn-primary btn-sm" onclick="playSong(0)">
+        <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6V0z"/></svg>Escuchar
+      </button>
       <button class="burger" id="burger" aria-label="Menú"><span></span><span></span></button>
     </div>
   </div>
@@ -40,7 +42,9 @@
   </div>
   <div class="hero-inner">
     <div class="hero-content">
-      <span class="eyebrow">Artista Urban · Maracaibo, Venezuela</span>
+      <div class="hero-label">
+        <span class="dot"></span> Artista Urban · Maracaibo, Venezuela
+      </div>
       <h1 class="hero-name">AZUCK<span class="dot">.</span></h1>
       <p class="hero-lede">Urbano, trap y latín con identidad propia. Una música que se reconoce en los primeros cinco segundos — de Maracaibo para el mundo, sin pedir permiso.</p>
       <div class="hero-cta">
@@ -50,10 +54,10 @@
         </button>
         <a href="#musica" class="btn-ghost">Discografía</a>
       </div>
-      <div class="hero-meta">
-        <span><strong id="stat-songs">6</strong> Canciones</span>
-        <span><strong>8</strong> Plataformas</span>
-        <span><strong>100%</strong> Independiente</span>
+      <div class="hero-stats">
+        <div><strong id="stat-songs">6</strong><span>Canciones</span></div>
+        <div><strong>8</strong><span>Plataformas</span></div>
+        <div><strong>100%</strong><span>Independiente</span></div>
       </div>
     </div>
     <div class="hero-visual">
@@ -62,29 +66,31 @@
         <button class="hero-play" onclick="playSong(0)" aria-label="Reproducir Neón Eterno">
           <svg width="22" height="26" viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6V0z"/></svg>
         </button>
-        <div class="hero-card-label">
-          <strong>Neón Eterno</strong>
-          <span>Azuck · 2026</span>
+        <div class="hero-card-foot">
+          <div>
+            <strong>Neón Eterno</strong>
+            <span>Azuck · 2026</span>
+          </div>
+          <span class="hero-card-time">3:24</span>
         </div>
       </div>
     </div>
   </div>
   <div class="hero-scroll"><span>EXPLORAR</span><i></i></div>
+  <div class="hero-side">MARACA&nbsp;IBO&nbsp;·&nbsp;VENEZUELA&nbsp;·&nbsp;MÚSICA&nbsp;URBANA</div>
 </section>
 
 <!-- MARQUEE -->
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>NEÓN ETERNO</span><span>✦</span><span>MIDNIGHT DRIVE</span><span>✦</span><span>FUEGO LENTO</span><span>✦</span><span>SIN CONTROL</span><span>✦</span><span>LUNA DE MARACAIBO</span><span>✦</span><span>ÚLTIMA LLAMADA</span><span>✦</span>
-    <span>NEÓN ETERNO</span><span>✦</span><span>MIDNIGHT DRIVE</span><span>✦</span><span>FUEGO LENTO</span><span>✦</span><span>SIN CONTROL</span><span>✦</span><span>LUNA DE MARACAIBO</span><span>✦</span><span>ÚLTIMA LLAMADA</span><span>✦</span>
+    <span>NEÓN ETERNO</span><span>·</span><span>MIDNIGHT DRIVE</span><span>·</span><span>FUEGO LENTO</span><span>·</span><span>SIN CONTROL</span><span>·</span><span>LUNA DE MARACAIBO</span><span>·</span><span>ÚLTIMA LLAMADA</span><span>·</span>
+    <span>NEÓN ETERNO</span><span>·</span><span>MIDNIGHT DRIVE</span><span>·</span><span>FUEGO LENTO</span><span>·</span><span>SIN CONTROL</span><span>·</span><span>LUNA DE MARACAIBO</span><span>·</span><span>ÚLTIMA LLAMADA</span><span>·</span>
   </div>
 </div>
 
 <!-- FEATURED -->
 <section class="section container">
-  <div class="sec-head">
-    <span class="eyebrow">Nuevo lanzamiento</span>
-  </div>
+  <div class="sec-head"><span class="eyebrow">01 — Lanzamiento</span></div>
   <div class="featured">
     <div class="featured-media">
       <img src="assets/covers/neon-eterno.jpg" alt="Neón Eterno">
@@ -93,7 +99,7 @@
       </button>
     </div>
     <div class="featured-body">
-      <h2>Neón Eterno</h2>
+      <h2 class="display">Neón Eterno</h2>
       <p class="featured-desc">El single que encendió todo. Neón, ciudad y madrugada en el sonido más punzante de Azuck — una producción pensada para quedarse en la playlist y en la cabeza.</p>
       <div class="featured-links">
         <a class="pl" href="https://open.spotify.com/search/Azuck%20Ne%C3%B3n%20Eterno" target="_blank" rel="noopener">Spotify</a>
@@ -112,8 +118,8 @@
 <section id="musica" class="section container">
   <div class="sec-head row">
     <div>
-      <span class="eyebrow">Discografía</span>
-      <h2 class="sec-title">La música</h2>
+      <span class="eyebrow">02 — Discografía</span>
+      <h2 class="sec-title display">La música</h2>
     </div>
     <div class="filters" id="filters">
       <button class="filter active" data-filter="all">Todo</button>
@@ -131,14 +137,14 @@
 <section id="plataformas" class="section platforms">
   <div class="container">
     <div class="sec-head center">
-      <span class="eyebrow">En todas partes</span>
-      <h2 class="sec-title">Dónde escuchar</h2>
-      <p class="sec-sub">Donde escuches música, Azuck está. Elige tu plataforma.</p>
+      <span class="eyebrow">03 — Escúchame en</span>
+      <h2 class="sec-title display">Plataformas</h2>
+      <p class="sec-sub">Donde escuches música, Azuck está. Elige tu plataforma y dale play.</p>
     </div>
     <div class="platforms-grid">
       <a class="pf" href="https://open.spotify.com/search/Azuck" target="_blank" rel="noopener"><span class="pf-ic sp"></span><div><strong>Spotify</strong><span>Escuchar</span></div></a>
       <a class="pf" href="https://music.apple.com/search?term=Azuck" target="_blank" rel="noopener"><span class="pf-ic ap"></span><div><strong>Apple Music</strong><span>Escuchar</span></div></a>
-      <a class="pf" href="https://www.youtube.com/results?search_query=Azuck" target="_blank" rel="noopener"><span class="pf-ic yt"></span><div><strong>YouTube</strong><span>Ver videos</span></div></a>
+      <a class="pf" href="https://www.youtube.com/results?search_query=Azuck" target="_blank" rel="noopener"><span class="pf-ic yt"></span><div><strong>YouTube</strong><span>Ver</span></div></a>
       <a class="pf" href="https://music.youtube.com/search?q=Azuck" target="_blank" rel="noopener"><span class="pf-ic ytm"></span><div><strong>YouTube Music</strong><span>Escuchar</span></div></a>
       <a class="pf" href="https://soundcloud.com/search?q=Azuck" target="_blank" rel="noopener"><span class="pf-ic sc"></span><div><strong>SoundCloud</strong><span>Escuchar</span></div></a>
       <a class="pf" href="https://www.deezer.com/search/Azuck" target="_blank" rel="noopener"><span class="pf-ic dz"></span><div><strong>Deezer</strong><span>Escuchar</span></div></a>
@@ -150,10 +156,7 @@
 
 <!-- VIDEOS -->
 <section id="videos" class="section container">
-  <div class="sec-head">
-    <span class="eyebrow">Visuales</span>
-    <h2 class="sec-title">En video</h2>
-  </div>
+  <div class="sec-head"><span class="eyebrow">04 — Visuales</span><h2 class="sec-title display">En video</h2></div>
   <div class="videos">
     <a class="video" href="https://www.youtube.com/results?search_query=Azuck+Neon+Eterno+official+video" target="_blank" rel="noopener">
       <div class="video-thumb"><img src="assets/covers/neon-eterno.jpg" alt=""><span class="video-dur">3:24</span><span class="video-play"><svg width="20" height="24" viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6V0z"/></svg></span></div>
@@ -173,12 +176,10 @@
 <!-- BIO -->
 <section id="bio" class="section bio">
   <div class="container bio-grid">
-    <div class="bio-media">
-      <img src="assets/hero-azuck.jpg" alt="Azuck">
-    </div>
+    <div class="bio-media"><img src="assets/hero-azuck.jpg" alt="Azuck"></div>
     <div class="bio-body">
-      <span class="eyebrow">La historia</span>
-      <h2 class="sec-title">Azuck no sigue<br>la ola. La crea.</h2>
+      <span class="eyebrow">05 — La historia</span>
+      <h2 class="sec-title display">Azuck no sigue<br>la ola. La crea.</h2>
       <p>Azuck nació en Maracaibo con un micrófono, una laptop y una idea clara: hacer música que suene a barrio, a madrugada y a futuro, sin pedirle permiso a nadie.</p>
       <p>Su sonido mezcla urbano, trap, latín y afrobeat con una identidad que se reconoce al instante. Cada tema es una historia: neón, fuego, luna y llamadas que nunca se contestan.</p>
       <div class="bio-points">
@@ -200,8 +201,8 @@
 <!-- NEWSLETTER -->
 <section class="section container">
   <div class="newsletter">
-    <span class="eyebrow">Comunidad</span>
-    <h2 class="sec-title center">Únete al movimiento</h2>
+    <span class="eyebrow">06 — Comunidad</span>
+    <h2 class="sec-title display center">Únete al movimiento</h2>
     <p class="sec-sub center">Estrenos, fechas y contenido exclusivo antes que nadie. Sin spam, solo música.</p>
     <form id="newsletterForm">
       <input type="email" placeholder="tu@email.com" required id="newsletterEmail">
