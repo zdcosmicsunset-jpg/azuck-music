@@ -31,6 +31,13 @@ Plataformas reales:
 - **TikTok**: https://www.tiktok.com/@azuckmc
 - Spotify, Apple Music, YouTube Music, SoundCloud, Deezer, Tidal.
 
+## Despliegue
+
+- **Cloudflare Pages**: https://azuck-music.pages.dev/ (project `azuck-music`)
+- **GitHub Pages**: https://zdcosmicsunset-jpg.github.io/azuck-music/ (repo `zdcosmicsunset-jpg/azuck-music`)
+
+Sub-páginas accesibles en ambas: `/videos` y `/contacto` (y con extensión `.html`).
+
 ## Desarrollo
 
 ```bash
@@ -39,3 +46,6 @@ node --check admin.js
 ```
 
 Solo HTML/CSS/JS, sin dependencias. Las imágenes de las portadas están en `assets/covers/`.
+
+**Animaciones**: sistema `.reveal` con `IntersectionObserver` (scroll-triggered, stagger, respeta `prefers-reduced-motion`), más hero zoom y marquee — diseño a medida, no plantilla.
+**Fix**: `overflow-x:clip` en html/body y `overflow:hidden` + `minmax(0,1fr)` en filas del tracklist para eliminar el desfase horizontal.
