@@ -1,35 +1,41 @@
-# AZUCK — Sitio Oficial 🎤
+# AZUCK — Sitio oficial de música
 
-Página web premium del artista **Azuck**: reproductor propio con visualizador de audio, discografía con carátulas y enlaces directos a plataformas, sección de videos, bio y **panel administrativo**.
+Sitio web de presentación para **AZUCK**, rapero y artista de trap independiente de **Maracaibo, Venezuela**. Diseño a medida, sin plantilla, con reproductor propio y administración de contenido.
 
-## 🚀 Demo en vivo
-- GitHub Pages: `https://zdcosmicsunset-jpg.github.io/azuck-music/`
+## Páginas
 
-## ▶️ Cómo verlo localmente
+| Página | Descripción |
+|--------|-------------|
+| `index.html` | Portada: hero full-bleed, lanzamiento destacado (Vista al Mar), tracklist de la discografía, plataformas, videos, biografía y newsletter. |
+| `videos.html` | Sub-página con todos los videos oficiales y visualizers (embeds de YouTube). |
+| `contacto.html` | Sub-página de contacto y booking, con formulario (guarda mensajes en localStorage). |
+| `admin.html` | Panel de administración: login, gestión de canciones, importar/exportar JSON. |
+
+## Reproductor
+
+- Propio (vanilla JS + Web Audio API), con **visualizador**, random, repetir, lista de reproducción y control de volumen.
+- Las canciones se cargan desde `localStorage` (`azuck_songs`) o, si no hay, de `DEFAULT_SONGS` en `app.js`.
+- Para **publicar música real**, usa el panel `admin.html` (contraseña por defecto `azuck2026` — **cámbiala antes de publicar**).
+
+## Contenido real de Azuck
+
+Canciones integradas:
+- **Vista al Mar** — `youtube.com/watch?v=eN1-tyxVybc`
+- **Que el Ego Me Suban** — `youtube.com/watch?v=EgEZRTyGpBw`
+- **BASKETBARS** — `youtube.com/watch?v=QBUVTeNgFMU`
+- **BROLY** — `youtube.com/watch?v=moQkNHm270Q`
+- **OTRO TRAP MÁS** (ft. K9) — `youtube.com/watch?v=oCW_pHhVCAQ`
+
+Plataformas reales:
+- **YouTube**: https://youtube.com/@azucklm
+- **TikTok**: https://www.tiktok.com/@azuckmc
+- Spotify, Apple Music, YouTube Music, SoundCloud, Deezer, Tidal.
+
+## Desarrollo
+
 ```bash
-cd azuck-music
-python3 -m http.server 8080
-# abre http://localhost:8080
+node --check app.js
+node --check admin.js
 ```
 
-## 🎛️ Panel Admin
-1. Entra a `admin.html`
-2. Contraseña demo: `azuck2026`
-3. Añade/edita/elimina canciones, sube carátulas y pega los enlaces de Spotify, Apple Music, YouTube y SoundCloud.
-
-> ⚠️ Cambia la contraseña en `admin.js` (`ADMIN_PASSWORD`) antes de publicar de verdad.
-
-## 📁 Estructura
-```
-index.html        → página pública (hero, discografía, plataformas, videos, bio)
-styles.css        → diseño premium (tema oscuro + lima neón)
-app.js            → reproductor, visualizador, filtros, cola
-admin.html/js     → panel de administración
-assets/           → héroe y carátulas generadas
-```
-
-## 🔗 Plataformas enlazadas
-Spotify · Apple Music · YouTube · YouTube Music · SoundCloud · Deezer · Tidal · Amazon Music
-
-## ✍️ Datos de ejemplo
-Las 6 canciones y carátulas son ejemplos. Reemplázalos desde el panel admin por tu música real (MP3 + carátula + enlaces).
+Solo HTML/CSS/JS, sin dependencias. Las imágenes de las portadas están en `assets/covers/`.

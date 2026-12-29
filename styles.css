@@ -45,7 +45,29 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 ::-webkit-scrollbar-thumb:hover{background:#32313a}
 
 /* shared */
+html,body{overflow-x:clip}
 .container{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+
+/* ============================================================
+   REVEAL ANIMATIONS (scroll-triggered, a medida)
+   ============================================================ */
+.reveal{
+  opacity:0;transform:translateY(36px);
+  transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);
+  will-change:opacity,transform;
+}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .hero-img{animation:none!important}
+}
+
+/* stagger variant for grids */
+.reveal:nth-child(2){transition-delay:.08s}
+.reveal:nth-child(3){transition-delay:.16s}
+.reveal:nth-child(4){transition-delay:.24s}
+.reveal:nth-child(5){transition-delay:.32s}
+.reveal:nth-child(6){transition-delay:.40s}
 .eyebrow{
   font-family:var(--f-meta);font-size:12px;font-weight:600;
   letter-spacing:.24em;text-transform:uppercase;color:var(--accent);
@@ -200,9 +222,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .filter.active,.filter:hover{background:var(--text);color:#0a0a0a;border-color:var(--text)}
 .tracks{display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .track{
-  display:grid;grid-template-columns:48px 56px 1fr auto auto 56px;
+  display:grid;grid-template-columns:48px 56px minmax(0,1fr) auto auto 56px;
   align-items:center;gap:24px;padding:20px 8px;
   border-bottom:1px solid var(--line);cursor:pointer;transition:.22s;
+  overflow:hidden;
 }
 .track:hover{background:var(--surface)}
 .track.playing{background:var(--surface)}
@@ -257,6 +280,13 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .pf-ic.td::after{content:'≋';color:#0a0a0a;font-size:18px;font-weight:700}
 .pf-ic.am{background:#00a8e1}
 .pf-ic.am::after{content:'a';color:#0a0a0a;font-weight:900;font-size:16px;font-family:serif}
+.pf-ic.tk{background:#000}
+.pf-ic.tk::after{content:'♪';color:#fff;font-size:18px;font-weight:900}
+
+/* sec-link */
+.sec-link{font-family:var(--f-struct);font-size:13px;font-weight:600;color:var(--dim);transition:.2s;margin-left:auto;align-self:center}
+.sec-link:hover{color:var(--accent)}
+.sec-head.row .sec-link{margin-left:auto}
 
 /* ============================================================ VIDEOS */
 .videos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}

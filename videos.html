@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZUCK — Videos</title>
+<meta name="theme-color" content="#0b0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23c8ff2e'/><text x='50' y='72' font-size='58' font-family='Arial Black' font-weight='900' text-anchor='middle' fill='black'>A</text></svg>">
+<style>
+  .page-hero{position:relative;padding:150px 32px 70px;overflow:hidden;border-bottom:1px solid var(--line)}
+  .page-hero-bg{position:absolute;inset:0;z-index:0}
+  .page-hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;filter:saturate(1.05)}
+  .page-hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,10,.6),rgba(11,10,10,.95))}
+  .page-hero-inner{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto}
+  .video-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+  .video-embed{position:relative;aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden;background:var(--surface-2);border:1px solid var(--line);transition:.3s}
+  .video-embed:hover{transform:translateY(-5px);border-color:var(--line-2)}
+  .video-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video-card-info{padding:20px 2px 0}
+  .video-card-info strong{font-family:var(--f-struct);font-size:18px;font-weight:700;display:block}
+  .video-card-info span{font-family:var(--f-meta);font-size:13px;color:var(--dim)}
+  @media(max-width:680px){.video-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">AZUCK<span class="dot">.</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html#musica">Discografía</a>
+      <a href="videos.html">Videos</a>
+      <a href="index.html#plataformas">Plataformas</a>
+      <a href="index.html#bio">Biografía</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="admin.html" class="link-quiet">Admin</a>
+      <button class="btn-primary btn-sm" onclick="playSong(0)">
+        <svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6V0z"/></svg>Escuchar
+      </button>
+      <button class="burger" id="burger" aria-label="Menú"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg"><img src="assets/hero-azuck.jpg" alt=""></div>
+  <div class="page-hero-inner">
+    <span class="eyebrow reveal">Visuales</span>
+    <h1 class="hero-name reveal" style="font-size:clamp(56px,10vw,120px)">VIDEOS</h1>
+    <p class="hero-lede reveal" style="margin-top:20px">Todos los videos oficiales y visualizers de Azuck. Dále play y sumérgete en cada visual.</p>
+  </div>
+</section>
+
+<!-- VIDEOS GRID -->
+<section class="section container">
+  <div class="video-grid">
+    <div class="reveal">
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/eN1-tyxVybc" title="Vista al Mar" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="video-card-info"><strong>Vista al Mar — Video Oficial</strong><span>YouTube · Azuck</span></div>
+    </div>
+    <div class="reveal">
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/EgEZRTyGpBw" title="Que el Ego Me Suban" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="video-card-info"><strong>Que el Ego Me Suban — Visualizer</strong><span>YouTube · Azuck</span></div>
+    </div>
+    <div class="reveal">
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/QBUVTeNgFMU" title="BASKETBARS" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="video-card-info"><strong>BASKETBARS — Video Oficial</strong><span>YouTube · Azuck</span></div>
+    </div>
+    <div class="reveal">
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/moQkNHm270Q" title="BROLY" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="video-card-info"><strong>BROLY — Video Oficial</strong><span>YouTube · Azuck</span></div>
+    </div>
+    <div class="reveal">
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/oCW_pHhVCAQ" title="OTRO TRAP MÁS" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="video-card-info"><strong>OTRO TRAP MÁS — ft. K9</strong><span>YouTube · Azuck</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container foot-grid">
+    <div class="foot-brand">
+      <a href="index.html" class="logo">AZUCK<span class="dot">.</span></a>
+      <p>Rapero y artista de trap independiente desde Maracaibo, Venezuela, para el mundo.</p>
+      <div class="socials">
+        <a href="https://www.youtube.com/@azucklm" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@azuckmc" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://open.spotify.com/search/Azuck" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <strong>Música</strong>
+      <a href="index.html#musica">Discografía</a>
+      <a href="videos.html">Videos</a>
+      <a href="index.html#plataformas">Plataformas</a>
+    </div>
+    <div class="foot-col">
+      <strong>Artista</strong>
+      <a href="index.html#bio">Biografía</a>
+      <a href="contacto.html">Contacto / Booking</a>
+      <a href="admin.html">Panel Admin</a>
+    </div>
+  </div>
+  <div class="container foot-bottom">
+    <span>© 2026 Azuck</span>
+    <span>Hecho en Maracaibo, Venezuela 🇻🇪</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

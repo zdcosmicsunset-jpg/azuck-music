@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AZUCK — Música | Neón Eterno</title>
-<meta name="description" content="AZUCK — Artista urbano desde Maracaibo para el mundo. Escucha Neón Eterno, Midnight Drive y más en Spotify, Apple Music y YouTube.">
+<title>AZUCK — Música | Vista al Mar</title>
+<meta name="description" content="AZUCK — Rapero y artista de trap desde Maracaibo, Venezuela. Escucha Vista al Mar, BROLY, BASKETBARS y más en Spotify, YouTube, Apple Music y TikTok.">
 <meta name="theme-color" content="#0b0a0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,12 +17,13 @@
 <!-- NAV -->
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <a href="#" class="logo">AZUCK<span class="dot">.</span></a>
+    <a href="index.html" class="logo">AZUCK<span class="dot">.</span></a>
     <nav class="nav-links" id="navLinks">
       <a href="#musica">Discografía</a>
+      <a href="videos.html">Videos</a>
       <a href="#plataformas">Plataformas</a>
-      <a href="#videos">Videos</a>
       <a href="#bio">Biografía</a>
+      <a href="contacto.html">Contacto</a>
     </nav>
     <div class="nav-actions">
       <a href="admin.html" class="link-quiet">Admin</a>
@@ -41,15 +42,15 @@
     <div class="hero-overlay"></div>
   </div>
   <div class="hero-content">
-    <span class="hero-label"><span class="dot"></span>Artista Urban · Maracaibo, Venezuela</span>
+    <span class="hero-label"><span class="dot"></span>Rapero · Trap · Maracaibo, Venezuela</span>
     <h1 class="hero-name">AZUCK<span class="dot">.</span></h1>
-    <p class="hero-lede">Urbano, trap y latín con identidad propia. Una música que se reconoce en los primeros cinco segundos — de Maracaibo para el mundo, sin pedir permiso.</p>
+    <p class="hero-lede">De Maracaibo para el mundo. Rap y trap con identidad propia, sin guion escrito — solo el lugar y letting que fluye. Nueva música: «Vista al Mar».</p>
     <div class="hero-cta">
       <button class="btn-primary" onclick="playSong(0)">
         <svg width="11" height="13" viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6V0z"/></svg>
-        Reproducir Neón Eterno
+        Reproducir Vista al Mar
       </button>
-      <a href="#musica" class="btn-ghost">Discografía</a>
+      <a href="videos.html" class="btn-ghost">Ver videos</a>
     </div>
   </div>
   <div class="hero-scroll"><span>EXPLORAR</span><i></i></div>
@@ -58,50 +59,47 @@
 <!-- MARQUEE -->
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>NEÓN ETERNO</span><span>·</span><span>MIDNIGHT DRIVE</span><span>·</span><span>FUEGO LENTO</span><span>·</span><span>SIN CONTROL</span><span>·</span><span>LUNA DE MARACAIBO</span><span>·</span><span>ÚLTIMA LLAMADA</span><span>·</span>
-    <span>NEÓN ETERNO</span><span>·</span><span>MIDNIGHT DRIVE</span><span>·</span><span>FUEGO LENTO</span><span>·</span><span>SIN CONTROL</span><span>·</span><span>LUNA DE MARACAIBO</span><span>·</span><span>ÚLTIMA LLAMADA</span><span>·</span>
+    <span>VISTA AL MAR</span><span>·</span><span>QUE EL EGO ME SUPAN</span><span>·</span><span>BASKETBARS</span><span>·</span><span>BROLY</span><span>·</span><span>OTRO TRAP MÁS</span><span>·</span>
+    <span>VISTA AL MAR</span><span>·</span><span>QUE EL EGO ME SUPAN</span><span>·</span><span>BASKETBARS</span><span>·</span><span>BROLY</span><span>·</span><span>OTRO TRAP MÁS</span><span>·</span>
   </div>
 </div>
 
-<!-- FEATURED — asymmetric editorial spread -->
+<!-- FEATURED — asymmetric editorial -->
 <section class="section container">
-  <div class="sec-head"><span class="eyebrow">Lanzamiento · 2026</span></div>
-  <div class="featured">
+  <div class="sec-head reveal"><span class="eyebrow">Lanzamiento · 2026</span></div>
+  <div class="featured reveal">
     <div class="featured-media">
-      <img src="assets/covers/neon-eterno.jpg" alt="Neón Eterno">
+      <img src="assets/covers/vista-al-mar.jpg" alt="Vista al Mar">
       <button class="featured-play" onclick="playSong(0)" aria-label="Reproducir">
         <svg width="22" height="26" viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6V0z"/></svg>
       </button>
     </div>
     <div class="featured-body">
       <div class="featured-index">01</div>
-      <h2 class="display">Neón Eterno</h2>
-      <p class="featured-desc">El single que encendió todo. Neón, ciudad y madrugada en el sonido más punzante de Azuck — una producción pensada para quedarse en la playlist y en la cabeza.</p>
+      <h2 class="display">Vista al Mar</h2>
+      <p class="featured-desc">El nuevo single de Azuck. Una mirada al mar y a la noche, en el trap más punzante del artista — pensado para que fluya sin guion, solo sentimiento.</p>
       <div class="featured-links">
-        <a class="pl" href="https://open.spotify.com/search/Azuck%20Ne%C3%B3n%20Eterno" target="_blank" rel="noopener">Spotify</a>
-        <a class="pl" href="https://music.apple.com/search?term=Azuck%20Ne%C3%B3n%20Eterno" target="_blank" rel="noopener">Apple Music</a>
-        <a class="pl" href="https://www.youtube.com/results?search_query=Azuck+Neon+Eterno" target="_blank" rel="noopener">YouTube</a>
-        <a class="pl" href="https://soundcloud.com/search?q=Azuck%20Neon%20Eterno" target="_blank" rel="noopener">SoundCloud</a>
+        <a class="pl" href="https://www.youtube.com/watch?v=eN1-tyxVybc" target="_blank" rel="noopener">YouTube</a>
+        <a class="pl" href="https://open.spotify.com/search/Azuck%20Vista%20al%20Mar" target="_blank" rel="noopener">Spotify</a>
+        <a class="pl" href="https://music.apple.com/search?term=Azuck%20Vista%20al%20Mar" target="_blank" rel="noopener">Apple Music</a>
+        <a class="pl" href="https://www.tiktok.com/@azuckmc" target="_blank" rel="noopener">TikTok</a>
       </div>
-      <div class="featured-foot"><span>3:24</span><span>Urbano / Reggaetón</span><span>Single</span></div>
+      <div class="featured-foot"><span>3:12</span><span>Trap</span><span>Single · 2026</span></div>
     </div>
   </div>
 </section>
 
-<!-- DISCOGRAPHY — tracklist (centerpiece) -->
+<!-- DISCOGRAPHY — tracklist -->
 <section id="musica" class="section discography">
   <div class="container">
     <div class="sec-head row">
-      <div>
+      <div class="reveal">
         <span class="eyebrow">Discografía</span>
         <h2 class="sec-title display">Tracklist</h2>
       </div>
-      <div class="filters" id="filters">
+      <div class="filters reveal" id="filters">
         <button class="filter active" data-filter="all">Todo</button>
-        <button class="filter" data-filter="Urbano">Urbano</button>
         <button class="filter" data-filter="Trap">Trap</button>
-        <button class="filter" data-filter="Latín">Latín</button>
-        <button class="filter" data-filter="Afrobeat">Afrobeat</button>
       </div>
     </div>
     <div class="tracks" id="songsGrid"></div>
@@ -109,58 +107,58 @@
   </div>
 </section>
 
-<!-- PLATFORMS — full-bleed strip -->
-<section id="plataformas" class="platforms">
+<!-- PLATFORMS -->
+<section id="plataformas" class="section platforms">
   <div class="container">
-    <div class="sec-head center">
+    <div class="sec-head center reveal">
       <span class="eyebrow">En todas partes</span>
       <h2 class="sec-title display">Dónde escuchar</h2>
       <p class="sec-sub">Donde escuches música, Azuck está. Elige tu plataforma.</p>
     </div>
     <div class="platforms-grid">
+      <a class="pf" href="https://www.youtube.com/@azucklm" target="_blank" rel="noopener"><span class="pf-ic yt"></span><div><strong>YouTube</strong><span>Ver videos</span></div></a>
+      <a class="pf" href="https://www.tiktok.com/@azuckmc" target="_blank" rel="noopener"><span class="pf-ic tk"></span><div><strong>TikTok</strong><span>Sigueme</span></div></a>
       <a class="pf" href="https://open.spotify.com/search/Azuck" target="_blank" rel="noopener"><span class="pf-ic sp"></span><div><strong>Spotify</strong><span>Escuchar</span></div></a>
       <a class="pf" href="https://music.apple.com/search?term=Azuck" target="_blank" rel="noopener"><span class="pf-ic ap"></span><div><strong>Apple Music</strong><span>Escuchar</span></div></a>
-      <a class="pf" href="https://www.youtube.com/results?search_query=Azuck" target="_blank" rel="noopener"><span class="pf-ic yt"></span><div><strong>YouTube</strong><span>Ver</span></div></a>
       <a class="pf" href="https://music.youtube.com/search?q=Azuck" target="_blank" rel="noopener"><span class="pf-ic ytm"></span><div><strong>YouTube Music</strong><span>Escuchar</span></div></a>
       <a class="pf" href="https://soundcloud.com/search?q=Azuck" target="_blank" rel="noopener"><span class="pf-ic sc"></span><div><strong>SoundCloud</strong><span>Escuchar</span></div></a>
       <a class="pf" href="https://www.deezer.com/search/Azuck" target="_blank" rel="noopener"><span class="pf-ic dz"></span><div><strong>Deezer</strong><span>Escuchar</span></div></a>
       <a class="pf" href="https://tidal.com/search?q=Azuck" target="_blank" rel="noopener"><span class="pf-ic td"></span><div><strong>Tidal</strong><span>Escuchar</span></div></a>
-      <a class="pf" href="https://music.amazon.com/search/Azuck" target="_blank" rel="noopener"><span class="pf-ic am"></span><div><strong>Amazon Music</strong><span>Escuchar</span></div></a>
     </div>
   </div>
 </section>
 
-<!-- VIDEOS -->
+<!-- VIDEOS PREVIEW -->
 <section id="videos" class="section container">
-  <div class="sec-head"><span class="eyebrow">Visuales</span><h2 class="sec-title display">En video</h2></div>
+  <div class="sec-head reveal"><span class="eyebrow">Visuales</span><h2 class="sec-title display">En video</h2><a href="videos.html" class="sec-link">Ver todos →</a></div>
   <div class="videos">
-    <a class="video" href="https://www.youtube.com/results?search_query=Azuck+Neon+Eterno+official+video" target="_blank" rel="noopener">
-      <div class="video-thumb"><img src="assets/covers/neon-eterno.jpg" alt=""><span class="video-dur">3:24</span><span class="video-play"><svg width="20" height="24" viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6V0z"/></svg></span></div>
-      <div class="video-info"><strong>Neón Eterno — Video Oficial</strong><span>YouTube</span></div>
+    <a class="video reveal" href="https://www.youtube.com/watch?v=eN1-tyxVybc" target="_blank" rel="noopener">
+      <div class="video-thumb"><img src="assets/covers/vista-al-mar.jpg" alt=""><span class="video-dur">Vista al Mar</span><span class="video-play"><svg width="20" height="24" viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6V0z"/></svg></span></div>
+      <div class="video-info"><strong>Vista al Mar — Video Oficial</strong><span>YouTube</span></div>
     </a>
-    <a class="video" href="https://www.youtube.com/results?search_query=Azuck+Midnight+Drive" target="_blank" rel="noopener">
-      <div class="video-thumb"><img src="assets/covers/midnight-drive.jpg" alt=""><span class="video-dur">2:58</span><span class="video-play"><svg width="20" height="24" viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6V0z"/></svg></span></div>
-      <div class="video-info"><strong>Midnight Drive — Visualizer</strong><span>YouTube</span></div>
+    <a class="video reveal" href="https://www.youtube.com/watch?v=EgEZRTyGpBw" target="_blank" rel="noopener">
+      <div class="video-thumb"><img src="assets/covers/que-el-ego-me-suban.jpg" alt=""><span class="video-dur">Visualizer</span><span class="video-play"><svg width="20" height="24" viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6V0z"/></svg></span></div>
+      <div class="video-info"><strong>Que el Ego Me Suban</strong><span>YouTube</span></div>
     </a>
-    <a class="video" href="https://www.youtube.com/results?search_query=Azuck+Sin+Control" target="_blank" rel="noopener">
-      <div class="video-thumb"><img src="assets/covers/sin-control.jpg" alt=""><span class="video-dur">2:47</span><span class="video-play"><svg width="20" height="24" viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6V0z"/></svg></span></div>
-      <div class="video-info"><strong>Sin Control — En vivo</strong><span>YouTube</span></div>
+    <a class="video reveal" href="https://www.youtube.com/watch?v=QBUVTeNgFMU" target="_blank" rel="noopener">
+      <div class="video-thumb"><img src="assets/covers/basketbars.jpg" alt=""><span class="video-dur">Video Oficial</span><span class="video-play"><svg width="20" height="24" viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6V0z"/></svg></span></div>
+      <div class="video-info"><strong>BASKETBARS</strong><span>YouTube</span></div>
     </a>
   </div>
 </section>
 
-<!-- BIO — asymmetric -->
+<!-- BIO -->
 <section id="bio" class="section bio">
   <div class="container bio-grid">
-    <div class="bio-media"><img src="assets/hero-azuck.jpg" alt="Azuck"></div>
-    <div class="bio-body">
+    <div class="bio-media reveal"><img src="assets/hero-azuck.jpg" alt="Azuck"></div>
+    <div class="bio-body reveal">
       <span class="eyebrow">La historia</span>
-      <h2 class="sec-title display">Azuck no sigue<br>la ola. La crea.</h2>
-      <p>Azuck nació en Maracaibo con un micrófono, una laptop y una idea clara: hacer música que suene a barrio, a madrugada y a futuro, sin pedirle permiso a nadie.</p>
-      <p>Su sonido mezcla urbano, trap, latín y afrobeat con una identidad que se reconoce al instante. Cada tema es una historia: neón, fuego, luna y llamadas que nunca se contestan.</p>
+      <h2 class="sec-title display">Sin guion.<br>Solo fluye.</h2>
+      <p>Azuck nació en Maracaibo con un micrófono, una laptop y una idea clara: hacer rap y trap que suene a barrio, a madrugada y a futuro, sin pedirle permiso a nadie.</p>
+      <p>Su sonido mezcla trap, rap y latín con una identidad que se reconoce al instante. Cada tema es una historia: el mar, el ego, la calle y la noche. Ahora con «Vista al Mar» y el álbum «FINALLY».</p>
       <div class="bio-points">
-        <div><strong>Letras reales</strong><span>Historias de la calle y la noche.</span></div>
-        <div><strong>Sonido propio</strong><span>Producción independiente, sin fórmulas.</span></div>
+        <div><strong>Sin guion</strong><span>Letras que fluyen del lugar.</span></div>
+        <div><strong>Sonido propio</strong><span>Trap y rap, independiente.</span></div>
         <div><strong>Visión global</strong><span>De Maracaibo para el mundo.</span></div>
       </div>
       <div class="bio-cta">
@@ -168,7 +166,7 @@
           <svg width="11" height="13" viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6V0z"/></svg>
           Escuchar la música
         </button>
-        <a href="#plataformas" class="btn-ghost">Plataformas</a>
+        <a href="contacto.html" class="btn-ghost">Contacto / Booking</a>
       </div>
     </div>
   </div>
@@ -176,7 +174,7 @@
 
 <!-- NEWSLETTER -->
 <section class="section container">
-  <div class="newsletter">
+  <div class="newsletter reveal">
     <span class="eyebrow">Comunidad</span>
     <h2 class="sec-title display center">Únete al movimiento</h2>
     <p class="sec-sub center">Estrenos, fechas y contenido exclusivo antes que nadie. Sin spam, solo música.</p>
@@ -192,31 +190,31 @@
 <footer class="footer">
   <div class="container foot-grid">
     <div class="foot-brand">
-      <a href="#" class="logo">AZUCK<span class="dot">.</span></a>
-      <p>Música independiente desde Maracaibo, Venezuela, para el mundo.</p>
+      <a href="index.html" class="logo">AZUCK<span class="dot">.</span></a>
+      <p>Rapero y artista de trap independiente desde Maracaibo, Venezuela, para el mundo.</p>
       <div class="socials">
+        <a href="https://www.youtube.com/@azucklm" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@azuckmc" target="_blank" rel="noopener">TikTok</a>
         <a href="https://open.spotify.com/search/Azuck" target="_blank" rel="noopener">Spotify</a>
-        <a href="https://www.youtube.com/results?search_query=Azuck" target="_blank" rel="noopener">YouTube</a>
         <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.tiktok.com/search?q=Azuck" target="_blank" rel="noopener">TikTok</a>
       </div>
     </div>
     <div class="foot-col">
       <strong>Música</strong>
       <a href="#musica">Discografía</a>
-      <a href="#videos">Videos</a>
+      <a href="videos.html">Videos</a>
       <a href="#plataformas">Plataformas</a>
     </div>
     <div class="foot-col">
       <strong>Artista</strong>
       <a href="#bio">Biografía</a>
+      <a href="contacto.html">Contacto / Booking</a>
       <a href="admin.html">Panel Admin</a>
-      <a href="mailto:hola@azuck.music">Contacto</a>
     </div>
   </div>
   <div class="container foot-bottom">
     <span>© 2026 Azuck</span>
-    <span>Hecho en Maracaibo, Venezuela</span>
+    <span>Hecho en Maracaibo, Venezuela 🇻🇪</span>
   </div>
 </footer>
 
@@ -224,9 +222,9 @@
 <div class="player" id="player">
   <div class="player-progress" id="progressWrap"><div class="player-fill" id="progressFill"></div></div>
   <div class="player-inner">
-    <img class="player-cover" id="playerCover" src="assets/covers/neon-eterno.jpg" alt="">
+    <img class="player-cover" id="playerCover" src="assets/covers/vista-al-mar.jpg" alt="">
     <div class="player-meta">
-      <strong id="playerTitle">Neón Eterno</strong>
+      <strong id="playerTitle">Vista al Mar</strong>
       <span id="playerArtist">Azuck</span>
     </div>
     <div class="player-controls">

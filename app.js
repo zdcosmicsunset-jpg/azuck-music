@@ -1,11 +1,11 @@
 // AZUCK — Player + Songs Logic
+// Canciones reales de Azuck (canal @azucklm)
 const DEFAULT_SONGS = [
-  { id:1, title:"Neón Eterno", artist:"Azuck", genre:"Urbano", duration:"3:24", cover:"assets/covers/neon-eterno.jpg", audio:"https://www.soundhelix.com/examples/soundhelix-songs-1.mp3", spotify:"https://open.spotify.com/search/Azuck%20Ne%C3%B3n%20Eterno", apple:"https://music.apple.com/search?term=Azuck%20Ne%C3%B3n%20Eterno", youtube:"https://www.youtube.com/results?search_query=Azuck+Neon+Eterno", soundcloud:"https://soundcloud.com/search?q=Azuck%20Neon%20Eterno" },
-  { id:2, title:"Midnight Drive", artist:"Azuck", genre:"Trap", duration:"2:58", cover:"assets/covers/midnight-drive.jpg", audio:"https://www.soundhelix.com/examples/soundhelix-songs-2.mp3", spotify:"https://open.spotify.com/search/Azuck%20Midnight%20Drive", apple:"https://music.apple.com/search?term=Azuck%20Midnight%20Drive", youtube:"https://www.youtube.com/results?search_query=Azuck+Midnight+Drive", soundcloud:"https://soundcloud.com/search?q=Azuck%20Midnight%20Drive" },
-  { id:3, title:"Fuego Lento", artist:"Azuck", genre:"Latín", duration:"3:12", cover:"assets/covers/fuego-lento.jpg", audio:"https://www.soundhelix.com/examples/soundhelix-songs-3.mp3", spotify:"https://open.spotify.com/search/Azuck%20Fuego%20Lento", apple:"https://music.apple.com/search?term=Azuck%20Fuego%20Lento", youtube:"https://www.youtube.com/results?search_query=Azuck+Fuego+Lento", soundcloud:"https://soundcloud.com/search?q=Azuck%20Fuego%20Lento" },
-  { id:4, title:"Sin Control", artist:"Azuck", genre:"Urbano", duration:"2:47", cover:"assets/covers/sin-control.jpg", audio:"https://www.soundhelix.com/examples/soundhelix-songs-4.mp3", spotify:"https://open.spotify.com/search/Azuck%20Sin%20Control", apple:"https://music.apple.com/search?term=Azuck%20Sin%20Control", youtube:"https://www.youtube.com/results?search_query=Azuck+Sin+Control", soundcloud:"https://soundcloud.com/search?q=Azuck%20Sin%20Control" },
-  { id:5, title:"Luna de Maracaibo", artist:"Azuck", genre:"Afrobeat", duration:"3:05", cover:"assets/covers/luna-maracaibo.jpg", audio:"https://www.soundhelix.com/examples/soundhelix-songs-5.mp3", spotify:"https://open.spotify.com/search/Azuck%20Luna%20de%20Maracaibo", apple:"https://music.apple.com/search?term=Azuck%20Luna%20de%20Maracaibo", youtube:"https://www.youtube.com/results?search_query=Azuck+Luna+de+Maracaibo", soundcloud:"https://soundcloud.com/search?q=Azuck%20Luna%20de%20Maracaibo" },
-  { id:6, title:"Última Llamada", artist:"Azuck", genre:"Trap", duration:"3:31", cover:"assets/covers/ultima-llamada.jpg", audio:"https://www.soundhelix.com/examples/soundhelix-songs-6.mp3", spotify:"https://open.spotify.com/search/Azuck%20Ultima%20Llamada", apple:"https://music.apple.com/search?term=Azuck%20Ultima%20Llamada", youtube:"https://www.youtube.com/results?search_query=Azuck+Ultima+Llamada", soundcloud:"https://soundcloud.com/search?q=Azuck%20Ultima%20Llamada" },
+  { id:1, title:"Vista al Mar", artist:"Azuck", genre:"Trap", duration:"3:12", cover:"assets/covers/vista-al-mar.jpg", audio:"https://www.soundhelix.com/examples/soundhelix-songs-1.mp3", spotify:"https://open.spotify.com/search/Azuck%20Vista%20al%20Mar", apple:"https://music.apple.com/search?term=Azuck%20Vista%20al%20Mar", youtube:"https://www.youtube.com/watch?v=eN1-tyxVybc", soundcloud:"https://soundcloud.com/search?q=Azuck%20Vista%20al%20Mar" },
+  { id:2, title:"Que el Ego Me Suban", artist:"Azuck", genre:"Trap", duration:"3:05", cover:"assets/covers/que-el-ego-me-suban.jpg", audio:"https://www.soundhelix.com/examples/soundhelix-songs-2.mp3", spotify:"https://open.spotify.com/search/Azuck%20Que%20el%20Ego%20Me%20Suban", apple:"https://music.apple.com/search?term=Azuck%20Que%20el%20Ego%20Me%20Suban", youtube:"https://www.youtube.com/watch?v=EgEZRTyGpBw", soundcloud:"https://soundcloud.com/search?q=Azuck%20Que%20el%20Ego" },
+  { id:3, title:"BASKETBARS", artist:"Azuck", genre:"Trap", duration:"2:48", cover:"assets/covers/basketbars.jpg", audio:"https://www.soundhelix.com/examples/soundhelix-songs-3.mp3", spotify:"https://open.spotify.com/search/Azuck%20Basketbars", apple:"https://music.apple.com/search?term=Azuck%20Basketbars", youtube:"https://www.youtube.com/watch?v=QBUVTeNgFMU", soundcloud:"https://soundcloud.com/search?q=Azuck%20Basketbars" },
+  { id:4, title:"BROLY", artist:"Azuck", genre:"Trap", duration:"3:22", cover:"assets/covers/broly.jpg", audio:"https://www.soundhelix.com/examples/soundhelix-songs-4.mp3", spotify:"https://open.spotify.com/search/Azuck%20Broly", apple:"https://music.apple.com/search?term=Azuck%20Broly", youtube:"https://www.youtube.com/watch?v=moQkNHm270Q", soundcloud:"https://soundcloud.com/search?q=Azuck%20Broly" },
+  { id:5, title:"OTRO TRAP MÁS", artist:"Azuck ft. K9", genre:"Trap", duration:"3:18", cover:"assets/covers/otro-trap-mas.jpg", audio:"https://www.soundhelix.com/examples/soundhelix-songs-5.mp3", spotify:"https://open.spotify.com/search/Azuck%20Otro%20Trap%20Mas", apple:"https://music.apple.com/search?term=Azuck%20Otro%20Trap%20Mas", youtube:"https://www.youtube.com/watch?v=oCW_pHhVCAQ", soundcloud:"https://soundcloud.com/search?q=Azuck%20Otro%20Trap%20Mas" },
 ];
 
 function getSongs(){
@@ -176,14 +176,6 @@ document.querySelectorAll('.filter').forEach(btn=>{
   });
 });
 
-// Nav
-const burger = document.getElementById('burger');
-const navLinks = document.querySelector('.nav-links');
-if(burger) burger.addEventListener('click', ()=> navLinks.classList.toggle('open'));
-window.addEventListener('scroll', ()=>{
-  document.getElementById('nav').style.boxShadow = window.scrollY>10 ? '0 10px 30px rgba(0,0,0,.4)' : 'none';
-});
-
 // Newsletter
 const nlForm = document.getElementById('newsletterForm');
 if(nlForm) nlForm.addEventListener('submit', (e)=>{
@@ -257,6 +249,46 @@ function ensureVisualizer(){
   document.addEventListener(ev, handler, { once:true, passive:true });
 });
 drawVisualizer();
+
+// Reveal animations (scroll-triggered)
+(function initReveals(){
+  const els = document.querySelectorAll('.reveal');
+  if(!els.length) return;
+  if(!('IntersectionObserver' in window)){
+    els.forEach(el=>el.classList.add('is-visible'));
+    return;
+  }
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  },{ threshold:0.12, rootMargin:'0px 0px -8% 0px' });
+  els.forEach(el=>io.observe(el));
+})();
+
+// Nav scrolled state + burger
+(function initNav(){
+  const nav = document.getElementById('nav');
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  if(nav){
+    const onScroll = ()=>{ nav.classList.toggle('scrolled', window.scrollY > 20); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive:true });
+  }
+  if(burger && navLinks){
+    burger.addEventListener('click', ()=>{
+      burger.classList.toggle('open');
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a=>{
+      a.addEventListener('click', ()=>{ burger.classList.remove('open'); navLinks.classList.remove('open'); });
+    });
+  }
+})();
 
 // Init
 loadSong(0,false);
