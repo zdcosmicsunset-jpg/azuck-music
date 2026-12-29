@@ -48,26 +48,29 @@ function fmtTime(s){
   return m + ':' + String(sec).padStart(2,'0');
 }
 
+function playSVG(){return '<svg width="14" height="16" viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6V0z"/></svg>';}
+function pauseSVG(){return '<svg width="12" height="14" viewBox="0 0 14 16" fill="currentColor"><path d="M3 1h3v14H3V1zm8 0h3v14h-3V1z"/></svg>';}
+
 function renderSongs(){
   const filtered = currentFilter==='all' ? songs : songs.filter(s=>s.genre===currentFilter);
   songsGrid.innerHTML = filtered.map(s=>{
     const idx = songs.indexOf(s);
     const isPlaying = idx===currentIndex && !audio.paused;
     return `
-    <article class="song-card ${idx===currentIndex?'playing':''}" data-id="${s.id}">
+    <article class="song ${idx===currentIndex?'playing':''}" data-id="${s.id}">
       <div class="song-cover">
         <img src="${s.cover}" alt="${s.title}" loading="lazy" onerror="this.src='assets/covers/neon-eterno.jpg'">
         <span class="song-genre">${s.genre||'Urbano'}</span>
-        <button class="song-play" onclick="playSong(${idx})" aria-label="Reproducir ${s.title}">${idx===currentIndex && !audio.paused ? '⏸' : '▶'}</button>
+        <button class="song-play" onclick="playSong(${idx})" aria-label="Reproducir ${s.title}">${isPlaying?pauseSVG():playSVG()}</button>
       </div>
       <div class="song-body">
         <h3>${s.title}</h3>
         <p class="song-artist">${s.artist||'Azuck'}</p>
-        <div class="song-meta"><span>⏱ ${s.duration||'--:--'}</span><span>${s.genre||''}</span></div>
+        <div class="song-meta"><span>${s.duration||'--:--'}</span><span>${s.genre||''}</span></div>
         <div class="song-links">
-          ${s.spotify?`<a class="sp" href="${s.spotify}" target="_blank" rel="noopener">Spotify</a>`:''}
+          ${s.spotify?`<a href="${s.spotify}" target="_blank" rel="noopener">Spotify</a>`:''}
           ${s.apple?`<a href="${s.apple}" target="_blank" rel="noopener">Apple Music</a>`:''}
-          ${s.youtube?`<a class="yt" href="${s.youtube}" target="_blank" rel="noopener">YouTube</a>`:''}
+          ${s.youtube?`<a href="${s.youtube}" target="_blank" rel="noopener">YouTube</a>`:''}
           ${s.soundcloud?`<a href="${s.soundcloud}" target="_blank" rel="noopener">SoundCloud</a>`:''}
         </div>
       </div>
@@ -82,8 +85,8 @@ function renderQueue(){
   queueList.innerHTML = songs.map((s,i)=>`
     <div class="queue-item ${i===currentIndex?'active':''}" onclick="playSong(${i})">
       <img src="${s.cover}" alt="">
-      <div><strong>${s.title}</strong><span>${s.artist||'Azuck'} • ${s.duration||''}</span></div>
-      <span>${i===currentIndex?'▶':''}</span>
+      <div><strong>${s.title}</strong><span>${s.artist||'Azuck'} · ${s.duration||''}</span></div>
+      ${i===currentIndex?'<svg width="12" height="14" viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6V0z"/></svg>':''}
     </div>`).join('');
 }
 
